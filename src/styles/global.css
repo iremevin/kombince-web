@@ -1,0 +1,7 @@
+/* src/styles/global.css */
+@import "tailwindcss";
+
+/* Tailwind v4'te karanlık modu 'dark' class'ı ile tetiklemek için: */
+@custom-variant dark (&:is(.dark *));
+
+/* Diğer CSS ayarların... */

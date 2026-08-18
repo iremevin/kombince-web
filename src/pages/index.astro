@@ -1,0 +1,514 @@
+---
+// src/pages/index.astro
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout>
+    <!-- SADECE LIGHT MODE İLE BAŞLATAN SCRIPT -->
+    <script is:inline>
+        if (localStorage.theme === 'dark') {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+    </script>
+
+    <!-- Navbar -->
+    <div class="sticky top-0 z-50 bg-[#FCFBF8]/80 dark:bg-[#0B0D12]/80 backdrop-blur-md border-b border-[#E8E2D9] dark:border-[#2A2D35] transition-colors duration-500">
+        <nav class="w-full max-w-7xl mx-auto px-4 sm:px-6 py-4 sm:py-6 flex justify-between items-center">
+            <!-- Navbar Sol Üst: Logo -->
+            <a href="/" class="flex items-center">
+                <img src="/images/logo.png" alt="Kombince Logo" class="h-24 sm:h-32 md:h-[140px] w-auto object-contain dark:brightness-200 transition-all duration-500" />
+            </a>
+            
+            <div class="flex items-center gap-4 sm:gap-8">
+                <!-- Köprüleme Butonları -->
+                <div class="hidden md:flex gap-8 text-sm text-[#6A6258] dark:text-[#9EA3B0] font-medium transition-colors">
+                    <a href="#nasil-calisir" class="hover:text-fuchsia-600 dark:hover:text-fuchsia-400 transition-colors">Nasıl Çalışır?</a>
+                    <a href="#arayuz" class="hover:text-fuchsia-600 dark:hover:text-fuchsia-400 transition-colors">Arayüz</a>
+                    <a href="#user-platforms" class="hover:text-fuchsia-600 dark:hover:text-fuchsia-400 transition-colors">Platformlar</a>
+                    <a href="#premium" class="hover:text-fuchsia-600 dark:hover:text-fuchsia-400 transition-colors">Premium Pro</a>
+                    <a href="#sss" class="hover:text-fuchsia-600 dark:hover:text-fuchsia-400 transition-colors">SSS</a>
+                    <a href="#iletisim" class="hover:text-fuchsia-600 dark:hover:text-fuchsia-400 transition-colors">İletişim</a>
+                </div>
+
+                <!-- Kaydırmalı Theme Toggle Butonu (Switch) -->
+                <button id="theme-toggle" aria-label="Temayı Değiştir" class="relative w-16 h-8 flex items-center bg-[#E8E2D9] dark:bg-[#1E222D] rounded-full p-1 transition-colors duration-500 focus:outline-none shadow-inner border border-[#DFD8CE] dark:border-[#2A2D35] overflow-hidden cursor-pointer group shrink-0">
+                    <!-- Güneş İkonu -->
+                    <svg class="absolute left-1.5 w-4 h-4 text-orange-500 z-0 transition-opacity duration-300 dark:opacity-50" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4.22 4.22a1 1 0 011.415 0l.708.708a1 1 0 01-1.414 1.414l-.708-.708a1 1 0 010-1.414zM18 10a1 1 0 01-1 1h-1a1 1 0 110-2h1a1 1 0 011 1zm-4.22 4.22a1 1 0 010 1.415l-.708.708a1 1 0 01-1.414-1.414l.708-.708a1 1 0 011.415 0zM10 16a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zm-4.22-4.22a1 1 0 01-1.415 0l-.708-.708a1 1 0 011.414-1.414l.708.708a1 1 0 010 1.415zM4 10a1 1 0 01-1 1H2a1 1 0 110-2h1a1 1 0 011 1zm4.22-4.22a1 1 0 010-1.415l-.708-.708a1 1 0 01-1.414 1.414l.708.708a1 1 0 011.415 0zM10 5a5 5 0 100 10 5 5 0 000-10z" clip-rule="evenodd"></path>
+                    </svg>
+                    <!-- Ay İkonu -->
+                    <svg class="absolute right-1.5 w-4 h-4 text-fuchsia-400 z-0 transition-opacity duration-300 opacity-50 dark:opacity-100" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
+                    </svg>
+                    <!-- Kayan Yuvarlak -->
+                    <div class="w-6 h-6 bg-[#FCFBF8] dark:bg-[#0B0D12] rounded-full shadow-md transform transition-transform duration-500 ease-in-out dark:translate-x-8 relative z-10 border border-[#DFD8CE] dark:border-[#2A2D35] group-hover:scale-105"></div>
+                </button>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="relative w-full overflow-hidden bg-[#FCFBF8] dark:bg-[#0B0D12] transition-colors duration-500">
+        <!-- Arka Plan Görseli: Opaklık %40 (opacity-[0.4]) ve pikselleşmeyi önleyen yüksek kaliteli CSS ayarları -->
+        <div class="absolute inset-0 z-0">
+            <img src="/images/hero-bg.jpg" alt="Hero Background" class="w-full h-full object-cover opacity-[0.4] dark:opacity-[0.3] transition-opacity duration-500" style="image-rendering: high-quality; -webkit-backface-visibility: hidden;" />
+            <div class="absolute inset-0 bg-gradient-to-b from-transparent via-[#FCFBF8]/30 to-[#FCFBF8] dark:via-[#0B0D12]/30 dark:to-[#0B0D12]"></div>
+        </div>
+
+        <div class="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 pt-12 sm:pt-16 pb-20 sm:pb-32 flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
+            <div class="flex-1 space-y-6 sm:space-y-8 text-center lg:text-left">
+                <span class="reveal opacity-0 translate-y-8 transition-all duration-1000 ease-out inline-block px-4 py-1.5 rounded-full bg-[#F5F0E6] dark:bg-[#1E222D] text-fuchsia-600 dark:text-fuchsia-400 text-xs font-bold tracking-wider uppercase border border-[#E8E2D9] dark:border-[#2A2D35]">
+                    Sosyal Moda Platformu
+                </span>
+                <h1 class="reveal opacity-0 translate-y-8 transition-all duration-1000 ease-out text-4xl sm:text-5xl md:text-7xl font-semibold tracking-tight text-[#2D2824] dark:text-[#F5F0E6] leading-[1.1] transition-colors duration-500">
+                    Tarzına uygun <br/>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-fuchsia-600 to-orange-500 dark:from-fuchsia-400 dark:to-orange-400">kombinleri keşfet.</span>
+                </h1>
+                <p class="reveal opacity-0 translate-y-8 transition-all duration-1000 delay-200 ease-out text-lg sm:text-xl text-[#4A4440] dark:text-[#C8CDD8] max-w-lg mx-auto lg:mx-0 font-normal leading-relaxed transition-colors duration-500">
+                    Kişisel moda asistanın artık cebinde. Kendi gardırobunu dijitalleştir, yeni stiller yarat ve modanın kontrolünü eline al.
+                </p>
+                
+                <div class="reveal opacity-0 translate-y-8 transition-all duration-1000 delay-300 ease-out flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                    <!-- App Store Button -->
+                    <a href="#indir" class="w-full sm:w-auto flex items-center justify-center gap-3 bg-[#2D2824] dark:bg-white text-[#FCFBF8] dark:text-[#0B0D12] px-6 py-3 rounded-xl hover:scale-105 transition-transform duration-300 shadow-lg border border-transparent dark:border-gray-200">
+                        <svg viewBox="0 0 384 512" class="w-6 h-6 sm:w-7 sm:h-7 fill-current shrink-0"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+                        <div class="flex flex-col text-left">
+                            <span class="text-[10px] leading-none opacity-80 mb-0.5">Download on the</span>
+                            <span class="text-[16px] sm:text-[17px] font-semibold leading-none">App Store</span>
+                        </div>
+                    </a>
+                    <!-- Google Play Button -->
+                    <a href="#indir" class="w-full sm:w-auto flex items-center justify-center gap-3 bg-[#2D2824] dark:bg-[#151821] text-[#FCFBF8] dark:text-[#F5F0E6] px-6 py-3 rounded-xl hover:scale-105 transition-transform duration-300 shadow-lg border border-transparent dark:border-[#2A2D35] hover:border-[#6A6258] dark:hover:border-fuchsia-500/50">
+                        <svg viewBox="0 0 512 512" class="w-6 h-6 sm:w-7 sm:h-7 shrink-0">
+                            <path fill="#3dc4f0" d="M19.49 7.31c-1.56 1.62-2.49 4.15-2.49 7.52V497.17c0 3.37.93 5.9 2.49 7.52L20.3 505.5 271.5 256V254L20.3 6.5z"/>
+                            <path fill="#fbba16" d="M355.27 172.24L271.5 254v2l83.77 81.76 1.89-1.1L452.95 278c11.53-6.53 11.53-17.24 0-23.77L357.16 173.34z"/>
+                            <path fill="#59bc6c" d="M357.16 173.34L271.5 256 20.3 6.5c4.4-4.57 11.57-5.13 19.68-.65l317.18 167.49z"/>
+                            <path fill="#eb4754" d="M357.16 338.66L39.98 506.15c-8.11 4.48-15.28 3.92-19.68-.65L271.5 256l85.66 82.66z"/>
+                        </svg>
+                        <div class="flex flex-col text-left">
+                            <span class="text-[10px] leading-none opacity-80 mb-0.5">GET IT ON</span>
+                            <span class="text-[16px] sm:text-[17px] font-semibold leading-none">Google Play</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Sağ: Genişletilmiş Hero Mockup Alanı -->
+            <div class="reveal opacity-0 translate-y-12 transition-all duration-1000 delay-500 ease-out flex-1 w-full flex justify-center lg:justify-end">
+                <div class="w-full max-w-[280px] sm:max-w-[340px] md:max-w-[420px] aspect-[10/16] rounded-[2.5rem] sm:rounded-[3rem] border-[6px] sm:border-[8px] border-[#F5F0E6] dark:border-[#1E222D] shadow-2xl shadow-fuchsia-900/10 dark:shadow-black/50 flex items-center justify-center overflow-hidden bg-[#FCFBF8] dark:bg-[#0B0D12] transition-colors duration-500">
+                    <img src="/images/hero-mockup.png" alt="Kombince Hero Ekranı" class="w-full h-full object-cover opacity-90 hover:opacity-100 transition-opacity" />
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Nasıl Çalışır Bölümü -->
+    <section id="nasil-calisir" class="w-full py-20 sm:py-32 relative z-10 bg-[#F5F0E6] dark:bg-[#08090C] transition-colors duration-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            
+            <div class="mb-12 sm:mb-16 text-center">
+                <span class="text-xs sm:text-sm font-bold tracking-widest uppercase text-fuchsia-600 dark:text-fuchsia-400 mb-2 sm:mb-4 block">Keşfetmeye Başla</span>
+                <h2 class="reveal opacity-0 translate-y-8 transition-all duration-1000 ease-out text-4xl sm:text-5xl md:text-7xl font-bold tracking-tight text-[#2D2824] dark:text-[#F5F0E6]">
+                    Nasıl Çalışır?
+                </h2>
+            </div>
+
+            <!-- Slider Wrapper -->
+            <div class="relative max-w-5xl mx-auto">
+                <!-- Sol Kaydırma Butonu -->
+                <button id="prevBtn" class="absolute -left-2 sm:-left-8 top-1/2 -translate-y-1/2 z-20 w-12 h-12 sm:w-16 sm:h-16 rounded-full border-2 border-[#E8E2D9] dark:border-[#2A2D35] bg-[#FCFBF8] dark:bg-[#151821] text-[#2D2824] dark:text-[#F5F0E6] flex items-center justify-center hover:bg-fuchsia-600 dark:hover:bg-fuchsia-500 hover:text-white dark:hover:text-white hover:border-transparent transition-all shadow-xl shrink-0 cursor-pointer">
+                    <svg class="w-6 h-6 sm:w-8 sm:h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                </button>
+
+                <!-- Sağ Kaydırma Butonu -->
+                <button id="nextBtn" class="absolute -right-2 sm:-right-8 top-1/2 -translate-y-1/2 z-20 w-12 h-12 sm:w-16 sm:h-16 rounded-full border-2 border-[#E8E2D9] dark:border-[#2A2D35] bg-[#FCFBF8] dark:bg-[#151821] text-[#2D2824] dark:text-[#F5F0E6] flex items-center justify-center hover:bg-fuchsia-600 dark:hover:bg-fuchsia-500 hover:text-white dark:hover:text-white hover:border-transparent transition-all shadow-xl shrink-0 cursor-pointer">
+                    <svg class="w-6 h-6 sm:w-8 sm:h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                </button>
+
+                <div class="reveal opacity-0 translate-y-12 transition-all duration-1000 delay-300 ease-out overflow-hidden rounded-[2rem] sm:rounded-[3rem] border-2 border-[#E8E2D9] dark:border-[#2A2D35] shadow-2xl shadow-[#2D2824]/5 dark:shadow-black/50 bg-[#FCFBF8] dark:bg-[#11141A] transition-colors duration-500">
+                    <div id="slider" class="flex overflow-x-auto snap-x snap-mandatory hide-scrollbar scroll-smooth">
+                        
+                        <div class="w-full flex-shrink-0 snap-start p-8 sm:p-16 md:p-24 flex flex-col justify-center min-h-[450px] sm:min-h-[600px] border-r border-[#E8E2D9] dark:border-[#2A2D35]">
+                            <span class="text-sm sm:text-lg font-bold tracking-widest uppercase text-fuchsia-600 dark:text-fuchsia-400 mb-4 sm:mb-6 block">Adım 01 / 06</span>
+                            <h3 class="text-3xl sm:text-4xl md:text-6xl font-bold tracking-tight text-[#2D2824] dark:text-[#F5F0E6] mb-4 sm:mb-8 leading-tight">Gardırobunu Dijitalleştir</h3>
+                            <p class="text-lg sm:text-2xl text-[#6A6258] dark:text-[#9EA3B0] font-light leading-relaxed max-w-4xl">Sahip olduğun kıyafetlerin fotoğraflarını çekip saniyeler içinde ekle. Tüm dolabın tek bir ekranda, parmaklarının ucunda.</p>
+                        </div>
+                        <div class="w-full flex-shrink-0 snap-start p-8 sm:p-16 md:p-24 flex flex-col justify-center min-h-[450px] sm:min-h-[600px] border-r border-[#E8E2D9] dark:border-[#2A2D35]">
+                            <span class="text-sm sm:text-lg font-bold tracking-widest uppercase text-fuchsia-600 dark:text-fuchsia-400 mb-4 sm:mb-6 block">Adım 02 / 06</span>
+                            <h3 class="text-3xl sm:text-4xl md:text-6xl font-bold tracking-tight text-[#2D2824] dark:text-[#F5F0E6] mb-4 sm:mb-8 leading-tight">Sonsuz Kombin Yarat</h3>
+                            <p class="text-lg sm:text-2xl text-[#6A6258] dark:text-[#9EA3B0] font-light leading-relaxed max-w-4xl">Parçaları eşleştir, topluluktan ilham al ve günün yıldızı sen ol. Neyi neyle giyeceğini düşünme devri bitti.</p>
+                        </div>
+                        <div class="w-full flex-shrink-0 snap-start p-8 sm:p-16 md:p-24 flex flex-col justify-center min-h-[450px] sm:min-h-[600px] border-r border-[#E8E2D9] dark:border-[#2A2D35]">
+                            <span class="text-sm sm:text-lg font-bold tracking-widest uppercase text-fuchsia-600 dark:text-fuchsia-400 mb-4 sm:mb-6 block">Adım 03 / 06</span>
+                            <h3 class="text-3xl sm:text-4xl md:text-6xl font-bold tracking-tight text-[#2D2824] dark:text-[#F5F0E6] mb-4 sm:mb-8 leading-tight">Satıcılarla İletişime Geç</h3>
+                            <p class="text-lg sm:text-2xl text-[#6A6258] dark:text-[#9EA3B0] font-light leading-relaxed max-w-4xl">Beğendiğin parçalar, kombinler veya ikinci el ürünler için satıcılarla doğrudan mesajlaş, detayları öğren ve aklındaki soruları anında sor.</p>
+                        </div>
+                        <div class="w-full flex-shrink-0 snap-start p-8 sm:p-16 md:p-24 flex flex-col justify-center min-h-[450px] sm:min-h-[600px] border-r border-[#E8E2D9] dark:border-[#2A2D35]">
+                            <span class="text-sm sm:text-lg font-bold tracking-widest uppercase text-fuchsia-600 dark:text-fuchsia-400 mb-4 sm:mb-6 block">Adım 04 / 06</span>
+                            <h3 class="text-3xl sm:text-4xl md:text-6xl font-bold tracking-tight text-[#2D2824] dark:text-[#F5F0E6] mb-4 sm:mb-8 leading-tight">Hayalindeki Kombine Sahip Ol</h3>
+                            <p class="text-lg sm:text-2xl text-[#6A6258] dark:text-[#9EA3B0] font-light leading-relaxed max-w-4xl">Satıcılarla anlaşarak tam aradığın o parçaya veya eksiksiz kombine güvenle sahip ol, tarzını sokağa taşı.</p>
+                        </div>
+                        <div class="w-full flex-shrink-0 snap-start p-8 sm:p-16 md:p-24 flex flex-col justify-center min-h-[450px] sm:min-h-[600px] border-r border-[#E8E2D9] dark:border-[#2A2D35]">
+                            <span class="text-sm sm:text-lg font-bold tracking-widest uppercase text-fuchsia-600 dark:text-fuchsia-400 mb-4 sm:mb-6 block">Adım 05 / 06</span>
+                            <h3 class="text-3xl sm:text-4xl md:text-6xl font-bold tracking-tight text-[#2D2824] dark:text-[#F5F0E6] mb-4 sm:mb-8 leading-tight">Stilini ve Kombinlerini Paylaş</h3>
+                            <p class="text-lg sm:text-2xl text-[#6A6258] dark:text-[#9EA3B0] font-light leading-relaxed max-w-4xl">Kombinlerini toplulukla paylaş, challengelar ve haftalık yarışmalarda boy göster. Diğer kullanıcılardan beğeni topla, rozetleri kazan ve modanın zirvesine otur.</p>
+                        </div>
+                        <div class="w-full flex-shrink-0 snap-start p-8 sm:p-16 md:p-24 flex flex-col justify-center min-h-[450px] sm:min-h-[600px]">
+                            <span class="text-sm sm:text-lg font-bold tracking-widest uppercase text-fuchsia-600 dark:text-fuchsia-400 mb-4 sm:mb-6 block">Adım 06 / 06</span>
+                            <h3 class="text-3xl sm:text-4xl md:text-6xl font-bold tracking-tight text-[#2D2824] dark:text-[#F5F0E6] mb-4 sm:mb-8 leading-tight">%0 Komisyonla Satış Yap</h3>
+                            <p class="text-lg sm:text-2xl text-[#6A6258] dark:text-[#9EA3B0] font-light leading-relaxed max-w-4xl">Dolabında bekleyen kıyafetleri hiçbir aracı kesinti olmadan, %0 komisyon avantajıyla anında nakite dönüştür.</p>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Uygulama Arayüzü Galeri -->
+    <section id="arayuz" class="w-full py-20 sm:py-24 bg-[#FCFBF8] dark:bg-[#0B0D12] relative z-10 border-t border-[#E8E2D9] dark:border-[#1E222D] overflow-hidden transition-colors duration-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="text-center space-y-4 mb-12 sm:mb-16">
+                <span class="text-xs font-bold tracking-widest uppercase text-fuchsia-600 dark:text-fuchsia-400 block">Kusursuz Deneyim</span>
+                <h2 class="reveal opacity-0 translate-y-8 transition-all duration-1000 ease-out text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-[#2D2824] dark:text-[#F5F0E6]">Arayüzü Keşfet</h2>
+                <p class="reveal opacity-0 translate-y-8 transition-all duration-1000 delay-200 ease-out text-base sm:text-lg text-[#6A6258] dark:text-[#9EA3B0] font-light leading-relaxed max-w-2xl mx-auto">
+                    Kombince'nin şık, modern ve tamamen kullanıcı odaklı tasarımıyla tanış. Her şey parmaklarının ucunda.
+                </p>
+            </div>
+
+            <div class="flex flex-col md:flex-row justify-center items-center gap-8 md:gap-10 lg:gap-16 pt-4 sm:pt-8">
+                <div class="reveal opacity-0 translate-y-12 transition-all duration-1000 delay-300 ease-out w-full max-w-[240px] sm:max-w-[280px] md:max-w-[310px] aspect-[1080/1920] rounded-[2.5rem] border-[6px] border-[#F5F0E6] dark:border-[#1E222D] shadow-xl overflow-hidden group hover:-translate-y-4 duration-500 bg-[#E8E2D9] dark:bg-[#151821]">
+                    <img src="/images/app-screen-1.png" alt="Uygulama Ana Sayfa" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-90 dark:opacity-80 group-hover:opacity-100" />
+                </div>
+                <div class="reveal opacity-0 translate-y-12 transition-all duration-1000 delay-500 ease-out w-full max-w-[260px] sm:max-w-[300px] md:max-w-[340px] aspect-[1080/1920] rounded-[3rem] border-[8px] border-[#DFD8CE] dark:border-[#2A2D35] shadow-2xl shadow-fuchsia-900/15 dark:shadow-black/60 overflow-hidden md:-mt-16 group hover:-translate-y-4 duration-500 relative z-10 bg-[#E8E2D9] dark:bg-[#151821]">
+                    <img src="/images/app-screen-2.png" alt="Uygulama Gardırop" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-90 dark:opacity-80 group-hover:opacity-100" />
+                </div>
+                <div class="reveal opacity-0 translate-y-12 transition-all duration-1000 delay-700 ease-out w-full max-w-[240px] sm:max-w-[280px] md:max-w-[310px] aspect-[1080/1920] rounded-[2.5rem] border-[6px] border-[#F5F0E6] dark:border-[#1E222D] shadow-xl overflow-hidden group hover:-translate-y-4 duration-500 bg-[#E8E2D9] dark:bg-[#151821]">
+                    <img src="/images/app-screen-3.png" alt="Uygulama Mesajlar" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-90 dark:opacity-80 group-hover:opacity-100" />
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kullanıcı Platformları -->
+    <section id="user-platforms" class="w-full py-16 sm:py-20 bg-[#F5F0E6] dark:bg-[#08090C] relative z-10 border-t border-[#E8E2D9] dark:border-[#1E222D] transition-colors duration-500">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+            
+            <div class="text-center space-y-3 max-w-2xl mx-auto mb-10 sm:mb-12">
+                <span class="text-[11px] sm:text-xs font-bold tracking-widest uppercase text-fuchsia-600 dark:text-fuchsia-400 block">Kombince'de Senin Rolün Ne?</span>
+                <h2 class="reveal opacity-0 translate-y-8 transition-all duration-1000 ease-out text-2xl sm:text-3xl md:text-4xl font-semibold tracking-tight text-[#2D2824] dark:text-[#F5F0E6]">Kullanıcı Platformları</h2>
+                <p class="text-sm sm:text-base text-[#6A6258] dark:text-[#9EA3B0] font-light leading-relaxed max-w-xl mx-auto">
+                    Tarzını keşfetmek, giymediklerini nakite çevirmek veya topluluğa ilham vermek için sana özel tasarlanan platformu seç.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 max-w-5xl mx-auto">
+                <!-- Normal Kullanıcı -->
+                <div class="reveal opacity-0 translate-y-12 transition-all duration-1000 ease-out bg-[#FCFBF8] dark:bg-[#11141A] border border-[#E8E2D9] dark:border-[#2A2D35] rounded-[2rem] sm:rounded-[2.5rem] p-6 sm:p-8 shadow-lg shadow-[#2D2824]/5 dark:shadow-black/50 relative overflow-hidden group hover:border-fuchsia-300 dark:hover:border-fuchsia-500/50 transition-colors">
+                    <div class="absolute -top-10 -left-10 w-24 h-24 bg-[#F5F0E6] dark:bg-[#1A1D24] rounded-full opacity-80 group-hover:bg-fuchsia-100 dark:group-hover:bg-fuchsia-900/20 transition-colors pointer-events-none"></div>
+                    <div class="relative z-10 space-y-6 sm:space-y-8">
+                        <div class="space-y-3">
+                            <span class="text-[11px] font-bold tracking-widest uppercase text-fuchsia-600 dark:text-fuchsia-400 block">Tarzını Yönet, İlham Al</span>
+                            <h3 class="text-xl sm:text-2xl font-semibold tracking-tight text-[#2D2824] dark:text-[#F5F0E6]">Normal Kullanıcı</h3>
+                            <p class="text-sm text-[#6A6258] dark:text-[#9EA3B0] font-light leading-relaxed">
+                                Kendi dolabını dijitalleştir, binlerce stili incele ve moda topluluğunun bir parçası ol.
+                            </p>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+                            <div class="group/card p-4 bg-[#F5F0E6] dark:bg-[#151821] rounded-xl border border-transparent dark:border-[#2A2D35] hover:border-[#DFD8CE] dark:hover:border-fuchsia-500/30 hover:bg-[#FCFBF8] dark:hover:bg-[#1E222D] hover:-translate-y-1 hover:shadow-md transition-all duration-300">
+                                <h4 class="text-sm font-semibold text-[#2D2824] dark:text-[#F5F0E6] mb-1">Farklı Tarzlar Keşfet</h4>
+                                <p class="text-xs text-[#6A6258] dark:text-[#9EA3B0] font-light">Moda topluluğunun paylaştığı binlerce stili incele, tarzını zenginleştir.</p>
+                            </div>
+                            <div class="group/card p-4 bg-[#F5F0E6] dark:bg-[#151821] rounded-xl border border-transparent dark:border-[#2A2D35] hover:border-[#DFD8CE] dark:hover:border-fuchsia-500/30 hover:bg-[#FCFBF8] dark:hover:bg-[#1E222D] hover:-translate-y-1 hover:shadow-md transition-all duration-300">
+                                <h4 class="text-sm font-semibold text-[#2D2824] dark:text-[#F5F0E6] mb-1">Rozet & Puan Topla</h4>
+                                <p class="text-xs text-[#6A6258] dark:text-[#9EA3B0] font-light">Stil challengelarına katıl, seviyeni yükselt ve özel rozetler al.</p>
+                            </div>
+                            <div class="group/card p-4 bg-[#F5F0E6] dark:bg-[#151821] rounded-xl border border-transparent dark:border-[#2A2D35] hover:border-[#DFD8CE] dark:hover:border-fuchsia-500/30 hover:bg-[#FCFBF8] dark:hover:bg-[#1E222D] hover:-translate-y-1 hover:shadow-md transition-all duration-300">
+                                <h4 class="text-sm font-semibold text-[#2D2824] dark:text-[#F5F0E6] mb-1">Süper Kullanıcı Ol</h4>
+                                <p class="text-xs text-[#6A6258] dark:text-[#9EA3B0] font-light">Kombinlerinle dikkat çek, sponsorlu ürünler al, influencer ol.</p>
+                            </div>
+                            <div class="group/card p-4 bg-[#F5F0E6] dark:bg-[#151821] rounded-xl border border-transparent dark:border-[#2A2D35] hover:border-[#DFD8CE] dark:hover:border-fuchsia-500/30 hover:bg-[#FCFBF8] dark:hover:bg-[#1E222D] hover:-translate-y-1 hover:shadow-md transition-all duration-300">
+                                <h4 class="text-sm font-semibold text-[#2D2824] dark:text-[#F5F0E6] mb-1">Sınırsız Dolap</h4>
+                                <p class="text-xs text-[#6A6258] dark:text-[#9EA3B0] font-light">Tüm dolabını dijitalleştir, kombinlerini plansız giyme.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Satıcı -->
+                <div class="reveal opacity-0 translate-y-12 transition-all duration-1000 ease-out bg-[#FCFBF8] dark:bg-[#11141A] border border-[#E8E2D9] dark:border-[#2A2D35] rounded-[2rem] sm:rounded-[2.5rem] p-6 sm:p-8 shadow-lg shadow-[#2D2824]/5 dark:shadow-black/50 relative overflow-hidden group hover:border-fuchsia-300 dark:hover:border-fuchsia-500/50 transition-colors">
+                    <div class="absolute -top-10 -right-10 w-24 h-24 bg-[#F5F0E6] dark:bg-[#1A1D24] rounded-full opacity-80 group-hover:bg-fuchsia-100 dark:group-hover:bg-fuchsia-900/20 transition-colors pointer-events-none"></div>
+                    <div class="relative z-10 space-y-6 sm:space-y-8">
+                        <div class="space-y-3">
+                            <span class="text-[11px] font-bold tracking-widest uppercase text-fuchsia-600 dark:text-fuchsia-400 block">Giymediklerini Nakite Çevir</span>
+                            <h3 class="text-xl sm:text-2xl font-semibold tracking-tight text-[#2D2824] dark:text-[#F5F0E6]">Satıcı</h3>
+                            <p class="text-sm text-[#6A6258] dark:text-[#9EA3B0] font-light leading-relaxed">
+                                Dolabında bekleyen kıyafetleri %0 komisyonla sat, gelişmiş analizlerle satışlarını yönet.
+                            </p>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+                            <div class="group/card p-4 bg-[#F5F0E6] dark:bg-[#151821] rounded-xl border border-transparent dark:border-[#2A2D35] hover:border-[#DFD8CE] dark:hover:border-fuchsia-500/30 hover:bg-[#FCFBF8] dark:hover:bg-[#1E222D] hover:-translate-y-1 hover:shadow-md transition-all duration-300">
+                                <h4 class="text-sm font-semibold text-[#2D2824] dark:text-[#F5F0E6] mb-1">%0 Komisyonla Satış</h4>
+                                <p class="text-xs text-[#6A6258] dark:text-[#9EA3B0] font-light">Elden veya kargo ile hiçbir aracı kesinti olmadan hızlıca sat.</p>
+                            </div>
+                            <div class="group/card p-4 bg-[#F5F0E6] dark:bg-[#151821] rounded-xl border border-transparent dark:border-[#2A2D35] hover:border-[#DFD8CE] dark:hover:border-fuchsia-500/30 hover:bg-[#FCFBF8] dark:hover:bg-[#1E222D] hover:-translate-y-1 hover:shadow-md transition-all duration-300">
+                                <h4 class="text-sm font-semibold text-[#2D2824] dark:text-[#F5F0E6] mb-1">Gelişmiş Vitrin</h4>
+                                <p class="text-xs text-[#6A6258] dark:text-[#9EA3B0] font-light">Ürünlerini vitrinde öne çıkar, daha fazla alıcıya ulaş.</p>
+                            </div>
+                            <div class="group/card p-4 bg-[#F5F0E6] dark:bg-[#151821] rounded-xl border border-transparent dark:border-[#2A2D35] hover:border-[#DFD8CE] dark:hover:border-fuchsia-500/30 hover:bg-[#FCFBF8] dark:hover:bg-[#1E222D] hover:-translate-y-1 hover:shadow-md transition-all duration-300">
+                                <h4 class="text-sm font-semibold text-[#2D2824] dark:text-[#F5F0E6] mb-1">Satış Analizleri</h4>
+                                <p class="text-xs text-[#6A6258] dark:text-[#9EA3B0] font-light">Satış performansını ve alıcı eğilimlerini takip et.</p>
+                            </div>
+                            <div class="group/card p-4 bg-[#F5F0E6] dark:bg-[#151821] rounded-xl border border-transparent dark:border-[#2A2D35] hover:border-[#DFD8CE] dark:hover:border-fuchsia-500/30 hover:bg-[#FCFBF8] dark:hover:bg-[#1E222D] hover:-translate-y-1 hover:shadow-md transition-all duration-300">
+                                <h4 class="text-sm font-semibold text-[#2D2824] dark:text-[#F5F0E6] mb-1">İletişim & Pazarlık</h4>
+                                <p class="text-xs text-[#6A6258] dark:text-[#9EA3B0] font-light">Alıcılarla doğrudan iletişim kur, süreci yönet.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Premium Pro -->
+    <section id="premium" class="w-full py-16 sm:py-24 bg-[#FCFBF8] dark:bg-[#0B0D12] relative z-10 border-t border-[#E8E2D9] dark:border-[#1E222D] transition-colors duration-500">
+        <div class="max-w-[1100px] mx-auto px-4 sm:px-6">
+            <div class="reveal opacity-0 translate-y-12 transition-all duration-1000 ease-out bg-[#0F1219] border-2 border-[#1E222D] dark:border-gray-800 rounded-[2rem] sm:rounded-[3rem] p-8 sm:p-12 md:p-16 shadow-2xl relative overflow-hidden">
+                <div class="text-center space-y-3 sm:space-y-4 max-w-2xl mx-auto mb-10 sm:mb-14 relative z-10">
+                    <span class="text-[11px] sm:text-xs font-bold tracking-widest uppercase text-fuchsia-400 block">Ayrıcalıklı Deneyim</span>
+                    <h2 class="text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#FCFBF8]">Kombince Premium Pro</h2>
+                    <p class="text-sm sm:text-base md:text-lg text-[#9EA3B0] font-light leading-relaxed">
+                        Gardırobunu ve satışlarını bir üst seviyeye taşı. Sınırları kaldır, vitrinde en öne çık, modanın zirvesini yaşa.
+                    </p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 relative z-10">
+                    <div class="group p-6 sm:p-8 bg-[#151821] rounded-[1.5rem] sm:rounded-[2rem] border border-[#2A2D35] hover:border-fuchsia-500/50 hover:bg-[#1E222D] hover:-translate-y-2 hover:shadow-xl transition-all duration-300 cursor-pointer">
+                        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl bg-[#2A142A] text-fuchsia-400 flex items-center justify-center font-bold text-base sm:text-lg mb-4 sm:mb-6 group-hover:bg-fuchsia-600 group-hover:text-white transition-colors">01</div>
+                        <h3 class="text-xl sm:text-2xl font-bold mb-2 text-[#FCFBF8]">Sınırsız Kapasite</h3>
+                        <p class="text-[#9EA3B0] font-light text-sm sm:text-base leading-relaxed">Sınırsız kıyafet ve kombin kaydetme özgürlüğü. Dolabının sınırlarını sen belirle.</p>
+                    </div>
+                    <div class="group p-6 sm:p-8 bg-[#151821] rounded-[1.5rem] sm:rounded-[2rem] border border-[#2A2D35] hover:border-fuchsia-500/50 hover:bg-[#1E222D] hover:-translate-y-2 hover:shadow-xl transition-all duration-300 cursor-pointer">
+                        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl bg-[#2A142A] text-fuchsia-400 flex items-center justify-center font-bold text-base sm:text-lg mb-4 sm:mb-6 group-hover:bg-fuchsia-600 group-hover:text-white transition-colors">02</div>
+                        <h3 class="text-xl sm:text-2xl font-bold mb-2 text-[#FCFBF8]">Vitrin Önceliği</h3>
+                        <p class="text-[#9EA3B0] font-light text-sm sm:text-base leading-relaxed">Satışlarda en üst sıralarda yer alıp daha hızlı alıcı bul. Fark edilmeyi garantile.</p>
+                    </div>
+                    <div class="group p-6 sm:p-8 bg-[#151821] rounded-[1.5rem] sm:rounded-[2rem] border border-[#2A2D35] hover:border-fuchsia-500/50 hover:bg-[#1E222D] hover:-translate-y-2 hover:shadow-xl transition-all duration-300 cursor-pointer">
+                        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl bg-[#2A142A] text-fuchsia-400 flex items-center justify-center font-bold text-base sm:text-lg mb-4 sm:mb-6 group-hover:bg-fuchsia-600 group-hover:text-white transition-colors">03</div>
+                        <h3 class="text-xl sm:text-2xl font-bold mb-2 text-[#FCFBF8]">Gelişmiş Analizler</h3>
+                        <p class="text-[#9EA3B0] font-light text-sm sm:text-base leading-relaxed">Dolabının stil istatistikleri ve detaylı kullanım analizleri ile modanı verilerle yönet.</p>
+                    </div>
+                    <div class="group p-6 sm:p-8 bg-[#151821] rounded-[1.5rem] sm:rounded-[2rem] border border-[#2A2D35] hover:border-fuchsia-500/50 hover:bg-[#1E222D] hover:-translate-y-2 hover:shadow-xl transition-all duration-300 cursor-pointer">
+                        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl bg-[#2A142A] text-fuchsia-400 flex items-center justify-center font-bold text-base sm:text-lg mb-4 sm:mb-6 group-hover:bg-fuchsia-600 group-hover:text-white transition-colors">04</div>
+                        <h3 class="text-xl sm:text-2xl font-bold mb-2 text-[#FCFBF8]">Reklamsız Deneyim</h3>
+                        <p class="text-[#9EA3B0] font-light text-sm sm:text-base leading-relaxed">Sıfır kesintiyle sadece modaya odaklan. Pürüzsüz bir uygulama içi deneyim yaşa.</p>
+                    </div>
+                </div>
+                <div class="text-center mt-10 sm:mt-12 relative z-10">
+                    <a href="#indir" class="w-full sm:w-auto px-8 sm:px-10 py-3.5 sm:py-4 bg-[#F5F0E6] text-[#2D2824] text-sm sm:text-base font-bold rounded-full hover:bg-[#FCFBF8] transition-all shadow-lg hover:shadow-xl hover:-translate-y-0.5 inline-block border border-[#E8E2D9]">
+                        Premium Ayrıcalıklarını Keşfet
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SSS -->
+    <section id="sss" class="w-full py-20 sm:py-24 bg-[#FCFBF8] dark:bg-[#0B0D12] relative z-10 border-t border-[#E8E2D9] dark:border-[#1E222D] transition-colors duration-500">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6">
+            <div class="text-center space-y-4 mb-12 sm:mb-16">
+                <span class="text-xs font-bold tracking-widest uppercase text-fuchsia-600 dark:text-fuchsia-400 block">Merak Edilenler</span>
+                <h2 class="reveal opacity-0 translate-y-8 transition-all duration-1000 ease-out text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-[#2D2824] dark:text-[#F5F0E6]">Sıkça Sorulan Sorular</h2>
+            </div>
+            
+            <div class="space-y-4 reveal opacity-0 translate-y-12 transition-all duration-1000 delay-200 ease-out">
+                <div class="faq-item bg-[#F5F0E6] dark:bg-[#151821] rounded-2xl border border-[#E8E2D9] dark:border-[#2A2D35] overflow-hidden transition-colors">
+                    <button class="faq-btn w-full px-5 sm:px-6 py-4 sm:py-5 flex justify-between items-center text-left cursor-pointer focus:outline-none">
+                        <h4 class="text-base sm:text-lg font-semibold text-[#2D2824] dark:text-[#F5F0E6] transition-colors">Kombince'yi kullanmak ücretli mi?</h4>
+                        <span class="faq-icon transform transition-transform duration-300 text-fuchsia-500 dark:text-fuchsia-400 shrink-0 ml-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </span>
+                    </button>
+                    <div class="faq-content grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 ease-in-out">
+                        <div class="overflow-hidden">
+                            <p class="px-5 sm:px-6 pb-4 sm:pb-5 text-sm sm:text-base text-[#6A6258] dark:text-[#9EA3B0] font-light">Normal kullanıcılar için tamamen ücretsizdir. Daha gelişmiş vitrin ve analiz özellikleri isteyen satıcılar Premium Pro'yu tercih edebilir.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="faq-item bg-[#F5F0E6] dark:bg-[#151821] rounded-2xl border border-[#E8E2D9] dark:border-[#2A2D35] overflow-hidden transition-colors">
+                    <button class="faq-btn w-full px-5 sm:px-6 py-4 sm:py-5 flex justify-between items-center text-left cursor-pointer focus:outline-none">
+                        <h4 class="text-base sm:text-lg font-semibold text-[#2D2824] dark:text-[#F5F0E6] transition-colors">Satışlardan gerçekten komisyon alınmıyor mu?</h4>
+                        <span class="faq-icon transform transition-transform duration-300 text-fuchsia-500 dark:text-fuchsia-400 shrink-0 ml-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </span>
+                    </button>
+                    <div class="faq-content grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 ease-in-out">
+                        <div class="overflow-hidden">
+                            <p class="px-5 sm:px-6 pb-4 sm:pb-5 text-sm sm:text-base text-[#6A6258] dark:text-[#9EA3B0] font-light">Evet! Kombince'de yapılan satış işlemlerinde platform olarak hiçbir komisyon kesintisi yapmıyoruz.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="faq-item bg-[#F5F0E6] dark:bg-[#151821] rounded-2xl border border-[#E8E2D9] dark:border-[#2A2D35] overflow-hidden transition-colors">
+                    <button class="faq-btn w-full px-5 sm:px-6 py-4 sm:py-5 flex justify-between items-center text-left cursor-pointer focus:outline-none">
+                        <h4 class="text-base sm:text-lg font-semibold text-[#2D2824] dark:text-[#F5F0E6] transition-colors">Premium Pro iptali yapabilir miyim?</h4>
+                        <span class="faq-icon transform transition-transform duration-300 text-fuchsia-500 dark:text-fuchsia-400 shrink-0 ml-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </span>
+                    </button>
+                    <div class="faq-content grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 ease-in-out">
+                        <div class="overflow-hidden">
+                            <p class="px-5 sm:px-6 pb-4 sm:pb-5 text-sm sm:text-base text-[#6A6258] dark:text-[#9EA3B0] font-light">Dilediğiniz zaman aboneliğinizi iptal edebilir, dönemin sonuna kadar avantajlardan faydalanmaya devam edebilirsiniz.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="faq-item bg-[#F5F0E6] dark:bg-[#151821] rounded-2xl border border-[#E8E2D9] dark:border-[#2A2D35] overflow-hidden transition-colors">
+                    <button class="faq-btn w-full px-5 sm:px-6 py-4 sm:py-5 flex justify-between items-center text-left cursor-pointer focus:outline-none">
+                        <h4 class="text-base sm:text-lg font-semibold text-[#2D2824] dark:text-[#F5F0E6] transition-colors">Nasıl influencer olurum?</h4>
+                        <span class="faq-icon transform transition-transform duration-300 text-fuchsia-500 dark:text-fuchsia-400 shrink-0 ml-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </span>
+                    </button>
+                    <div class="faq-content grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 ease-in-out">
+                        <div class="overflow-hidden">
+                            <p class="px-5 sm:px-6 pb-4 sm:pb-5 text-sm sm:text-base text-[#6A6258] dark:text-[#9EA3B0] font-light">Kombince topluluğunda stilinizle öne çıkmak çok kolay! Uygulama içindeki haftalık Challenge (Yarışma) alanlarında kombinlerinizi paylaşarak kullanıcıların beğenisini toplayabilir, liderlik tablosunda zirveye tırmanabilirsiniz. Puan kazandıkça profilinize onaylı stil rozetleri eklenir ve binlerce moda severin takip ettiği bir Kombince Influencer'ı olabilirsiniz.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- İletişim -->
+    <section id="iletisim" class="w-full bg-[#FCFBF8] dark:bg-[#0B0D12] pt-16 sm:pt-20 pb-12 relative z-10 transition-colors duration-500">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6">
+            <div class="reveal opacity-0 translate-y-12 transition-all duration-1000 ease-out bg-[#F5F0E6] dark:bg-[#11141A] border border-[#E8E2D9] dark:border-[#2A2D35] rounded-[2rem] sm:rounded-[2.5rem] p-6 sm:p-8 md:p-12 shadow-lg shadow-[#2D2824]/5 dark:shadow-black/50 relative overflow-hidden group hover:border-[#DFD8CE] dark:hover:border-fuchsia-500/50 transition-colors flex flex-col md:flex-row gap-6 sm:gap-10 items-center">
+                <div class="absolute top-0 right-0 p-6 opacity-10 dark:opacity-5 group-hover:opacity-20 dark:group-hover:opacity-10 transition-opacity pointer-events-none text-fuchsia-600 dark:text-fuchsia-400 hidden sm:block">
+                    <svg class="w-36 h-36" fill="currentColor" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"></path></svg>
+                </div>
+                <div class="flex-1 text-center md:text-left relative z-10">
+                    <span class="text-[11px] sm:text-xs font-bold tracking-widest uppercase text-fuchsia-600 dark:text-fuchsia-400 block mb-2">Aklına Takılan Bir Şey Mi Var?</span>
+                    <h2 class="text-xl sm:text-2xl md:text-3xl font-semibold tracking-tight text-[#2D2824] dark:text-[#F5F0E6] mb-3">Bizimle İletişime Geç</h2>
+                    <p class="text-sm sm:text-base text-[#6A6258] dark:text-[#9EA3B0] font-light leading-relaxed mb-0">
+                        Soru, öneri, işbirlikleri veya Kombince hakkında detaylı bilgi almak için formu doldurarak destek ekibimize ulaşabilirsin.
+                    </p>
+                </div>
+                <div class="flex-1 w-full relative z-10">
+                    <form action="#" method="POST" class="space-y-3">
+                        <div>
+                            <input type="text" placeholder="Adınız Soyadınız" required class="w-full bg-[#FCFBF8] dark:bg-[#151821] border border-[#E8E2D9] dark:border-[#2A2D35] text-[#2D2824] dark:text-[#F5F0E6] text-xs sm:text-sm rounded-xl px-4 py-3 focus:outline-none focus:border-fuchsia-500 dark:focus:border-fuchsia-400 transition-all placeholder-[#A19D98] dark:placeholder-[#5C6170]" />
+                        </div>
+                        <div>
+                            <input type="email" placeholder="E-posta Adresiniz" required class="w-full bg-[#FCFBF8] dark:bg-[#151821] border border-[#E8E2D9] dark:border-[#2A2D35] text-[#2D2824] dark:text-[#F5F0E6] text-xs sm:text-sm rounded-xl px-4 py-3 focus:outline-none focus:border-fuchsia-500 dark:focus:border-fuchsia-400 transition-all placeholder-[#A19D98] dark:placeholder-[#5C6170]" />
+                        </div>
+                        <div>
+                            <textarea placeholder="Mesajınız..." rows="3" required class="w-full bg-[#FCFBF8] dark:bg-[#151821] border border-[#E8E2D9] dark:border-[#2A2D35] text-[#2D2824] dark:text-[#F5F0E6] text-xs sm:text-sm rounded-xl px-4 py-3 focus:outline-none focus:border-fuchsia-500 dark:focus:border-fuchsia-400 transition-all placeholder-[#A19D98] dark:placeholder-[#5C6170] resize-none"></textarea>
+                        </div>
+                        <button type="submit" class="w-full px-6 py-3 bg-[#2D2824] dark:bg-[#F5F0E6] text-[#FCFBF8] dark:text-[#2D2824] text-xs sm:text-sm font-bold rounded-xl hover:bg-fuchsia-600 dark:hover:bg-fuchsia-400 dark:hover:text-white transition-all shadow-md flex justify-center items-center gap-2 cursor-pointer">
+                            <span>Gönder</span>
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="w-full bg-[#F5F0E6] dark:bg-[#08090C] text-[#2D2824] dark:text-[#F5F0E6] py-10 sm:py-12 px-4 sm:px-6 relative z-10 border-t border-[#E8E2D9] dark:border-[#1E222D] transition-colors duration-500">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6 text-center md:text-left">
+            <div class="text-xl sm:text-2xl font-bold tracking-tighter">KOMBİNCE<span class="text-fuchsia-600 dark:text-fuchsia-400">.</span></div>
+            <div class="text-xs sm:text-sm font-light text-[#6A6258] dark:text-[#9EA3B0]">
+                &copy; 2026 Yol Yardım &middot; <a href="https://bluenovateknoloji.com/" target="_blank" rel="noopener noreferrer" class="hover:text-fuchsia-600 dark:hover:text-fuchsia-400 transition-colors hover:underline underline-offset-4 decoration-fuchsia-300 dark:decoration-fuchsia-500/50">Bluenova Bilişim Teknolojileri Limited Şirketi</a>
+            </div>
+        </div>
+    </footer>
+</Layout>
+
+<style>
+    .hide-scrollbar::-webkit-scrollbar {
+        display: none;
+    }
+    .hide-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+</style>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        // Dark Mode Toggle Logic
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const html = document.documentElement;
+
+        if (localStorage.theme === 'dark') {
+            html.classList.add('dark');
+        } else {
+            html.classList.remove('dark');
+        }
+
+        if(themeToggleBtn) {
+            themeToggleBtn.addEventListener('click', () => {
+                html.classList.toggle('dark');
+                if (html.classList.contains('dark')) {
+                    localStorage.theme = 'dark';
+                } else {
+                    localStorage.theme = 'light';
+                }
+            });
+        }
+
+        // Scroll Reveal Observer
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.remove('opacity-0', 'translate-y-8', 'translate-y-12');
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
+
+        document.querySelectorAll('.reveal').forEach((el) => {
+            observer.observe(el);
+        });
+
+        // Horizontal Slider Buttons
+        const slider = document.getElementById('slider');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+
+        if(slider && prevBtn && nextBtn) {
+            prevBtn.addEventListener('click', () => {
+                const cardWidth = slider.clientWidth;
+                slider.scrollBy({ left: -cardWidth, behavior: 'smooth' });
+            });
+            nextBtn.addEventListener('click', () => {
+                const cardWidth = slider.clientWidth;
+                slider.scrollBy({ left: cardWidth, behavior: 'smooth' });
+            });
+        }
+
+        // SSS (Accordion) Tıklama Mantığı
+        const faqItems = document.querySelectorAll('.faq-item');
+        faqItems.forEach(item => {
+            const btn = item.querySelector('.faq-btn');
+            const content = item.querySelector('.faq-content');
+            const icon = item.querySelector('.faq-icon');
+
+            btn.addEventListener('click', () => {
+                const isOpen = content.style.gridTemplateRows === '1fr';
+                if (isOpen) {
+                    content.style.gridTemplateRows = '0fr';
+                    icon.classList.remove('rotate-180');
+                } else {
+                    content.style.gridTemplateRows = '1fr';
+                    icon.classList.add('rotate-180');
+                }
+            });
+        });
+    });
+</script>
