@@ -220,15 +220,36 @@ import Layout from '../layouts/Layout.astro';
                 </p>
             </div>
 
-            <div class="flex flex-col md:flex-row justify-center items-center gap-8 md:gap-10 lg:gap-16 pt-4 sm:pt-8">
-                <div class="reveal opacity-0 translate-y-12 transition-all duration-1000 delay-300 ease-out w-full max-w-[240px] sm:max-w-[280px] md:max-w-[310px] aspect-[1080/1920] rounded-[2.5rem] border-[6px] border-[#F5F0E6] dark:border-[#1E222D] shadow-xl overflow-hidden group hover:-translate-y-4 duration-500 bg-[#E8E2D9] dark:bg-[#151821]">
-                    <img src="/images/app-screen-1.png" alt="Uygulama Ana Sayfa" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-90 dark:opacity-80 group-hover:opacity-100" />
-                </div>
-                <div class="reveal opacity-0 translate-y-12 transition-all duration-1000 delay-500 ease-out w-full max-w-[260px] sm:max-w-[300px] md:max-w-[340px] aspect-[1080/1920] rounded-[3rem] border-[8px] border-[#DFD8CE] dark:border-[#2A2D35] shadow-2xl shadow-fuchsia-900/15 dark:shadow-black/60 overflow-hidden md:-mt-16 group hover:-translate-y-4 duration-500 relative z-10 bg-[#E8E2D9] dark:bg-[#151821]">
-                    <img src="/images/app-screen-2.png" alt="Uygulama Gardırop" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-90 dark:opacity-80 group-hover:opacity-100" />
-                </div>
-                <div class="reveal opacity-0 translate-y-12 transition-all duration-1000 delay-700 ease-out w-full max-w-[240px] sm:max-w-[280px] md:max-w-[310px] aspect-[1080/1920] rounded-[2.5rem] border-[6px] border-[#F5F0E6] dark:border-[#1E222D] shadow-xl overflow-hidden group hover:-translate-y-4 duration-500 bg-[#E8E2D9] dark:bg-[#151821]">
-                    <img src="/images/app-screen-3.png" alt="Uygulama Mesajlar" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-90 dark:opacity-80 group-hover:opacity-100" />
+            <!-- Arayüz Slider -->
+            <div class="relative max-w-5xl mx-auto pt-4 sm:pt-8 px-4 sm:px-12">
+                <!-- Sol Kaydırma Butonu -->
+                <button id="prevBtnArayuz" class="absolute left-0 sm:-left-4 top-1/2 -translate-y-1/2 z-20 w-12 h-12 sm:w-16 sm:h-16 rounded-full border-2 border-[#E8E2D9] dark:border-[#2A2D35] bg-[#FCFBF8] dark:bg-[#151821] text-[#2D2824] dark:text-[#F5F0E6] flex items-center justify-center hover:bg-fuchsia-600 dark:hover:bg-fuchsia-500 hover:text-white dark:hover:text-white hover:border-transparent transition-all shadow-xl shrink-0 cursor-pointer">
+                    <svg class="w-6 h-6 sm:w-8 sm:h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                </button>
+
+                <!-- Sağ Kaydırma Butonu -->
+                <button id="nextBtnArayuz" class="absolute right-0 sm:-right-4 top-1/2 -translate-y-1/2 z-20 w-12 h-12 sm:w-16 sm:h-16 rounded-full border-2 border-[#E8E2D9] dark:border-[#2A2D35] bg-[#FCFBF8] dark:bg-[#151821] text-[#2D2824] dark:text-[#F5F0E6] flex items-center justify-center hover:bg-fuchsia-600 dark:hover:bg-fuchsia-500 hover:text-white dark:hover:text-white hover:border-transparent transition-all shadow-xl shrink-0 cursor-pointer">
+                    <svg class="w-6 h-6 sm:w-8 sm:h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                </button>
+
+                <div class="reveal opacity-0 translate-y-12 transition-all duration-1000 delay-300 ease-out overflow-hidden w-full mx-auto">
+                    <div id="sliderArayuz" class="flex overflow-x-auto snap-x snap-mandatory hide-scrollbar scroll-smooth gap-8">
+                        <div class="w-full flex-shrink-0 snap-center flex justify-center py-4">
+                            <div class="w-full max-w-[240px] sm:max-w-[280px] md:max-w-[310px] aspect-[1080/1920] rounded-[2.5rem] border-[6px] border-[#F5F0E6] dark:border-[#1E222D] shadow-xl overflow-hidden group bg-[#E8E2D9] dark:bg-[#151821]">
+                                <img src="/images/app-screen-1.png" alt="Uygulama Ana Sayfa" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-90 dark:opacity-80 group-hover:opacity-100" />
+                            </div>
+                        </div>
+                        <div class="w-full flex-shrink-0 snap-center flex justify-center py-4">
+                            <div class="w-full max-w-[260px] sm:max-w-[300px] md:max-w-[340px] aspect-[1080/1920] rounded-[3rem] border-[8px] border-[#DFD8CE] dark:border-[#2A2D35] shadow-2xl shadow-fuchsia-900/15 dark:shadow-black/60 overflow-hidden group relative z-10 bg-[#E8E2D9] dark:bg-[#151821]">
+                                <img src="/images/app-screen-2.png" alt="Uygulama Gardırop" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-90 dark:opacity-80 group-hover:opacity-100" />
+                            </div>
+                        </div>
+                        <div class="w-full flex-shrink-0 snap-center flex justify-center py-4">
+                            <div class="w-full max-w-[240px] sm:max-w-[280px] md:max-w-[310px] aspect-[1080/1920] rounded-[2.5rem] border-[6px] border-[#F5F0E6] dark:border-[#1E222D] shadow-xl overflow-hidden group bg-[#E8E2D9] dark:bg-[#151821]">
+                                <img src="/images/app-screen-3.png" alt="Uygulama Mesajlar" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-90 dark:opacity-80 group-hover:opacity-100" />
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -463,7 +484,7 @@ import Layout from '../layouts/Layout.astro';
         <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6 text-center md:text-left">
             <div class="text-xl sm:text-2xl font-bold tracking-tighter">KOMBİNCE<span class="text-fuchsia-600 dark:text-fuchsia-400">.</span></div>
             <div class="text-xs sm:text-sm font-light text-[#6A6258] dark:text-[#9EA3B0]">
-                &copy; 2026 Yol Yardım &middot; <a href="https://bluenovateknoloji.com/" target="_blank" rel="noopener noreferrer" class="hover:text-fuchsia-600 dark:hover:text-fuchsia-400 transition-colors hover:underline underline-offset-4 decoration-fuchsia-300 dark:decoration-fuchsia-500/50">Bluenova Bilişim Teknolojileri Limited Şirketi</a>
+                &copy; <a href="https://bluenovateknoloji.com/" target="_blank" rel="noopener noreferrer" class="hover:text-fuchsia-600 dark:hover:text-fuchsia-400 transition-colors hover:underline underline-offset-4 decoration-fuchsia-300 dark:decoration-fuchsia-500/50">Bluenova Bilişim Teknolojileri Limited Şirketi</a>
             </div>
         </div>
     </footer>
@@ -563,6 +584,22 @@ import Layout from '../layouts/Layout.astro';
             nextBtn.addEventListener('click', () => {
                 const cardWidth = slider.clientWidth;
                 slider.scrollBy({ left: cardWidth, behavior: 'smooth' });
+            });
+        }
+
+        // Arayüz Horizontal Slider Buttons
+        const sliderArayuz = document.getElementById('sliderArayuz');
+        const prevBtnArayuz = document.getElementById('prevBtnArayuz');
+        const nextBtnArayuz = document.getElementById('nextBtnArayuz');
+
+        if(sliderArayuz && prevBtnArayuz && nextBtnArayuz) {
+            prevBtnArayuz.addEventListener('click', () => {
+                const cardWidth = sliderArayuz.clientWidth;
+                sliderArayuz.scrollBy({ left: -cardWidth, behavior: 'smooth' });
+            });
+            nextBtnArayuz.addEventListener('click', () => {
+                const cardWidth = sliderArayuz.clientWidth;
+                sliderArayuz.scrollBy({ left: cardWidth, behavior: 'smooth' });
             });
         }
 
