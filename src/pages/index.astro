@@ -22,7 +22,7 @@ import Layout from '../layouts/Layout.astro';
             </a>
             
             <div class="flex items-center gap-4 sm:gap-8">
-                <!-- Köprüleme Butonları -->
+                <!-- Masaüstü Köprüleme Butonları -->
                 <div class="hidden md:flex gap-8 text-sm text-[#6A6258] dark:text-[#9EA3B0] font-medium transition-colors">
                     <a href="#nasil-calisir" class="hover:text-fuchsia-600 dark:hover:text-fuchsia-400 transition-colors">Nasıl Çalışır?</a>
                     <a href="#arayuz" class="hover:text-fuchsia-600 dark:hover:text-fuchsia-400 transition-colors">Arayüz</a>
@@ -32,26 +32,67 @@ import Layout from '../layouts/Layout.astro';
                     <a href="#iletisim" class="hover:text-fuchsia-600 dark:hover:text-fuchsia-400 transition-colors">İletişim</a>
                 </div>
 
-                <!-- Kaydırmalı Theme Toggle Butonu (Switch) -->
-                <button id="theme-toggle" aria-label="Temayı Değiştir" class="relative w-16 h-8 flex items-center bg-[#E8E2D9] dark:bg-[#1E222D] rounded-full p-1 transition-colors duration-500 focus:outline-none shadow-inner border border-[#DFD8CE] dark:border-[#2A2D35] overflow-hidden cursor-pointer group shrink-0">
-                    <!-- Güneş İkonu -->
-                    <svg class="absolute left-1.5 w-4 h-4 text-orange-500 z-0 transition-opacity duration-300 dark:opacity-50" fill="currentColor" viewBox="0 0 20 20">
-                        <path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4.22 4.22a1 1 0 011.415 0l.708.708a1 1 0 01-1.414 1.414l-.708-.708a1 1 0 010-1.414zM18 10a1 1 0 01-1 1h-1a1 1 0 110-2h1a1 1 0 011 1zm-4.22 4.22a1 1 0 010 1.415l-.708.708a1 1 0 01-1.414-1.414l.708-.708a1 1 0 011.415 0zM10 16a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zm-4.22-4.22a1 1 0 01-1.415 0l-.708-.708a1 1 0 011.414-1.414l.708.708a1 1 0 010 1.415zM4 10a1 1 0 01-1 1H2a1 1 0 110-2h1a1 1 0 011 1zm4.22-4.22a1 1 0 010-1.415l-.708-.708a1 1 0 01-1.414 1.414l.708.708a1 1 0 011.415 0zM10 5a5 5 0 100 10 5 5 0 000-10z" clip-rule="evenodd"></path>
-                    </svg>
-                    <!-- Ay İkonu -->
-                    <svg class="absolute right-1.5 w-4 h-4 text-fuchsia-400 z-0 transition-opacity duration-300 opacity-50 dark:opacity-100" fill="currentColor" viewBox="0 0 20 20">
-                        <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
-                    </svg>
-                    <!-- Kayan Yuvarlak -->
-                    <div class="w-6 h-6 bg-[#FCFBF8] dark:bg-[#0B0D12] rounded-full shadow-md transform transition-transform duration-500 ease-in-out dark:translate-x-8 relative z-10 border border-[#DFD8CE] dark:border-[#2A2D35] group-hover:scale-105"></div>
-                </button>
+                <div class="flex items-center gap-3">
+                    <!-- Kaydırmalı Theme Toggle Butonu (Switch) -->
+                    <button id="theme-toggle" aria-label="Temayı Değiştir" class="relative w-16 h-8 flex items-center bg-[#E8E2D9] dark:bg-[#1E222D] rounded-full p-1 transition-colors duration-500 focus:outline-none shadow-inner border border-[#DFD8CE] dark:border-[#2A2D35] overflow-hidden cursor-pointer group shrink-0">
+                        <!-- Güneş İkonu -->
+                        <svg class="absolute left-1.5 w-4 h-4 text-orange-500 z-0 transition-opacity duration-300 dark:opacity-50" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4.22 4.22a1 1 0 011.415 0l.708.708a1 1 0 01-1.414 1.414l-.708-.708a1 1 0 010-1.414zM18 10a1 1 0 01-1 1h-1a1 1 0 110-2h1a1 1 0 011 1zm-4.22 4.22a1 1 0 010 1.415l-.708.708a1 1 0 01-1.414-1.414l.708-.708a1 1 0 011.415 0zM10 16a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zm-4.22-4.22a1 1 0 01-1.415 0l-.708-.708a1 1 0 011.414-1.414l.708.708a1 1 0 010 1.415zM4 10a1 1 0 01-1 1H2a1 1 0 110-2h1a1 1 0 011 1zm4.22-4.22a1 1 0 010-1.415l-.708-.708a1 1 0 01-1.414 1.414l.708.708a1 1 0 011.415 0zM10 5a5 5 0 100 10 5 5 0 000-10z" clip-rule="evenodd"></path>
+                        </svg>
+                        <!-- Ay İkonu -->
+                        <svg class="absolute right-1.5 w-4 h-4 text-fuchsia-400 z-0 transition-opacity duration-300 opacity-50 dark:opacity-100" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
+                        </svg>
+                        <!-- Kayan Yuvarlak -->
+                        <div class="w-6 h-6 bg-[#FCFBF8] dark:bg-[#0B0D12] rounded-full shadow-md transform transition-transform duration-500 ease-in-out dark:translate-x-8 relative z-10 border border-[#DFD8CE] dark:border-[#2A2D35] group-hover:scale-105"></div>
+                    </button>
+
+                    <!-- Mobil Hamburger Menü Butonu -->
+                    <button id="menu-btn" aria-label="Menüyü Aç" class="md:hidden p-2 rounded-xl bg-[#F5F0E6] dark:bg-[#1E222D] text-[#2D2824] dark:text-[#F5F0E6] focus:outline-none border border-[#E8E2D9] dark:border-[#2A2D35] cursor-pointer">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                    </button>
+                </div>
             </div>
         </nav>
     </div>
 
+    <!-- Mobil Yan Bar Menüsü (Drawer / Slide-over) -->
+    <div id="mobile-menu" class="fixed inset-0 z-50 pointer-events-none transition-all duration-500">
+        <!-- Karartma Arka Planı (Backdrop) -->
+        <div id="menu-backdrop" class="absolute inset-0 bg-black/50 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-500"></div>
+        
+        <!-- Yan Bar İçeriği (Sağdan Kayarak Açılır) -->
+        <div id="menu-drawer" class="absolute top-0 right-0 bottom-0 w-4/5 max-w-xs bg-[#FCFBF8] dark:bg-[#0B0D12] border-l border-[#E8E2D9] dark:border-[#2A2D35] p-6 flex flex-col justify-between shadow-2xl translate-x-full transition-transform duration-500 ease-in-out">
+            <div class="space-y-6">
+                <!-- Üst Kısım: Logo ve Kapatma Butonu -->
+                <div class="flex justify-between items-center border-b border-[#E8E2D9] dark:border-[#2A2D35] pb-4">
+                    <span class="text-lg font-bold tracking-tight text-[#2D2824] dark:text-[#F5F0E6]">Kombince</span>
+                    <button id="menu-close" aria-label="Menüyü Kapat" class="p-2 rounded-full bg-[#F5F0E6] dark:bg-[#1E222D] text-[#2D2824] dark:text-[#F5F0E6] cursor-pointer">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    </button>
+                </div>
+
+                <!-- Navigasyon Linkleri -->
+                <div class="flex flex-col space-y-4 text-base font-medium text-[#6A6258] dark:text-[#9EA3B0]">
+                    <a href="#nasil-calisir" class="mobile-link hover:text-fuchsia-600 dark:hover:text-fuchsia-400 transition-colors py-2 border-b border-gray-100 dark:border-gray-800">Nasıl Çalışır?</a>
+                    <a href="#arayuz" class="mobile-link hover:text-fuchsia-600 dark:hover:text-fuchsia-400 transition-colors py-2 border-b border-gray-100 dark:border-gray-800">Arayüzü Keşfet</a>
+                    <a href="#user-platforms" class="mobile-link hover:text-fuchsia-600 dark:hover:text-fuchsia-400 transition-colors py-2 border-b border-gray-100 dark:border-gray-800">Kullanıcı Platformları</a>
+                    <a href="#premium" class="mobile-link hover:text-fuchsia-600 dark:hover:text-fuchsia-400 transition-colors py-2 border-b border-gray-100 dark:border-gray-800">Premium Pro</a>
+                    <a href="#sss" class="mobile-link hover:text-fuchsia-600 dark:hover:text-fuchsia-400 transition-colors py-2 border-b border-gray-100 dark:border-gray-800">Sıkça Sorulan Sorular</a>
+                    <a href="#iletisim" class="mobile-link hover:text-fuchsia-600 dark:hover:text-fuchsia-400 transition-colors py-2">İletişim</a>
+                </div>
+            </div>
+
+            <!-- Alt Kısım Telif -->
+            <div class="text-xs text-gray-400 dark:text-gray-600 text-center pt-6 border-t border-[#E8E2D9] dark:border-[#2A2D35]">
+                &copy; 2026 Bluenova Bilişim
+            </div>
+        </div>
+    </div>
+
     <!-- Hero Section -->
     <section class="relative w-full overflow-hidden bg-[#FCFBF8] dark:bg-[#0B0D12] transition-colors duration-500">
-        <!-- Arka Plan Görseli: Opaklık %40 (opacity-[0.4]) ve pikselleşmeyi önleyen yüksek kaliteli CSS ayarları -->
+        <!-- Arka Plan Görseli: Opaklık %40 ve maksimum kalite -->
         <div class="absolute inset-0 z-0">
             <img src="/images/hero-bg.jpg" alt="Hero Background" class="w-full h-full object-cover opacity-[0.4] dark:opacity-[0.3] transition-opacity duration-500" style="image-rendering: high-quality; -webkit-backface-visibility: hidden;" />
             <div class="absolute inset-0 bg-gradient-to-b from-transparent via-[#FCFBF8]/30 to-[#FCFBF8] dark:via-[#0B0D12]/30 dark:to-[#0B0D12]"></div>
@@ -66,12 +107,12 @@ import Layout from '../layouts/Layout.astro';
                     Tarzına uygun <br/>
                     <span class="text-transparent bg-clip-text bg-gradient-to-r from-fuchsia-600 to-orange-500 dark:from-fuchsia-400 dark:to-orange-400">kombinleri keşfet.</span>
                 </h1>
-                <p class="reveal opacity-0 translate-y-8 transition-all duration-1000 delay-200 ease-out text-lg sm:text-xl text-[#4A4440] dark:text-[#C8CDD8] max-w-lg mx-auto lg:mx-0 font-normal leading-relaxed transition-colors duration-500">
+                <p class="reveal opacity-0 translate-y-8 transition-all duration-1000 delay-200 ease-out text-base sm:text-lg text-[#6A6258] dark:text-[#9EA3B0] max-w-lg mx-auto lg:mx-0 font-light leading-relaxed transition-colors duration-500">
                     Kişisel moda asistanın artık cebinde. Kendi gardırobunu dijitalleştir, yeni stiller yarat ve modanın kontrolünü eline al.
                 </p>
                 
                 <div class="reveal opacity-0 translate-y-8 transition-all duration-1000 delay-300 ease-out flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-                    <!-- App Store Button -->
+                   <!-- App Store Button -->
                     <a href="#indir" class="w-full sm:w-auto flex items-center justify-center gap-3 bg-[#2D2824] dark:bg-white text-[#FCFBF8] dark:text-[#0B0D12] px-6 py-3 rounded-xl hover:scale-105 transition-transform duration-300 shadow-lg border border-transparent dark:border-gray-200">
                         <svg viewBox="0 0 384 512" class="w-6 h-6 sm:w-7 sm:h-7 fill-current shrink-0"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
                         <div class="flex flex-col text-left">
@@ -460,6 +501,39 @@ import Layout from '../layouts/Layout.astro';
                 }
             });
         }
+
+        // Mobil Yan Bar (Drawer) Menü Mantığı
+        const menuBtn = document.getElementById('menu-btn');
+        const menuClose = document.getElementById('menu-close');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuBackdrop = document.getElementById('menu-backdrop');
+        const menuDrawer = document.getElementById('menu-drawer');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        function openMenu() {
+            mobileMenu.classList.remove('pointer-events-none');
+            menuBackdrop.classList.remove('opacity-0', 'pointer-events-none');
+            menuBackdrop.classList.add('opacity-100');
+            menuDrawer.classList.remove('translate-x-full');
+            menuDrawer.classList.add('translate-x-0');
+        }
+
+        function closeMenu() {
+            menuBackdrop.classList.remove('opacity-100');
+            menuBackdrop.classList.add('opacity-0', 'pointer-events-none');
+            menuDrawer.classList.remove('translate-x-0');
+            menuDrawer.classList.add('translate-x-full');
+            setTimeout(() => {
+                mobileMenu.classList.add('pointer-events-none');
+            }, 500);
+        }
+
+        if(menuBtn) menuBtn.addEventListener('click', openMenu);
+        if(menuClose) menuClose.addEventListener('click', closeMenu);
+        if(menuBackdrop) menuBackdrop.addEventListener('click', closeMenu);
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', closeMenu);
+        });
 
         // Scroll Reveal Observer
         const observer = new IntersectionObserver((entries) => {
